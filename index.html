@@ -15,8 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="fotos/portada-movil.jpg" media="(max-width:899px)">
-<link rel="preload" as="image" href="fotos/tracto-rojo.jpg" media="(min-width:900px)">
+<link rel="preload" as="image" href="fotos/tracto-rojo.jpg">
 <style>
 :root{
   --negro:#0b0b0c; --negro-2:#141416; --blanco:#fff; --gris:#5b5d63; --gris-claro:#eef0f2;
@@ -106,8 +105,9 @@ button,input,select{font:inherit}
 }
 @media (max-width:899px){
   .portada{align-items:flex-end;padding-bottom:calc(36px + env(safe-area-inset-bottom))}
-  .portada .fondo img{object-position:18% 30%;animation:acercar 9s ease-out both}
-  body .portada::after{background:linear-gradient(180deg,rgba(11,11,12,.5) 0%,rgba(11,11,12,0) 14%,rgba(11,11,12,0) 50%,rgba(11,11,12,.78) 66%,var(--negro) 84%)}
+  .portada .fondo{top:var(--hh);bottom:auto;height:min(64%,560px)}
+  .portada .fondo img{object-position:70% center;animation:acercar 9s ease-out both}
+  body .portada::after{background:linear-gradient(180deg,var(--negro) 0%,rgba(11,11,12,.1) 16%,rgba(11,11,12,0) 30%,rgba(11,11,12,0) 50%,rgba(11,11,12,.85) 66%,var(--negro) 76%)}
   .portada h1{margin-bottom:22px}
   .portada-logo{width:min(330px,88%)}
   .bajar{display:none}
@@ -332,7 +332,6 @@ button,input,select{font:inherit}
 <main>
   <section class="portada" id="inicio">
     <picture class="fondo">
-      <source media="(max-width:899px)" srcset="fotos/portada-movil.jpg" width="1080" height="1442">
       <img src="fotos/tracto-rojo.jpg" alt="Tracto rojo de T&amp;T Troncoso con furgón de lona" width="1600" height="893" fetchpriority="high">
     </picture>
     <div class="portada-contenido">
