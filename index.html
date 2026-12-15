@@ -15,7 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="fotos/tracto-rojo.jpg">
+<link rel="preload" as="image" href="fotos/portada-movil.jpg" media="(max-width:899px)">
+<link rel="preload" as="image" href="fotos/tracto-rojo.jpg" media="(min-width:900px)">
 <style>
 :root{
   --negro:#0b0b0c; --negro-2:#141416; --blanco:#fff; --gris:#5b5d63; --gris-claro:#eef0f2;
@@ -94,17 +95,21 @@ button,input,select{font:inherit}
 /* Portada */
 .portada{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--blanco);
   padding:calc(var(--hh) + 32px) var(--gutter) 72px;isolation:isolate;overflow:hidden;background:var(--negro)}
-.portada .fondo{position:absolute;inset:0;z-index:-2;background:url(fotos/tracto-rojo.jpg) 64% center/cover no-repeat;transform:scale(1.04)}
+.portada .fondo{position:absolute;inset:0;z-index:-2}
+.portada .fondo img{width:100%;height:100%;object-fit:cover}
 @media (min-width:900px){
   .portada{align-items:flex-end;padding-bottom:48px}
-  .portada .fondo{background-position:center 40%;bottom:20%;transform:none}
+  .portada .fondo{bottom:20%}
+  .portada .fondo img{object-position:center 40%}
   .bajar{display:none}
   body .portada::after{background:linear-gradient(180deg,rgba(11,11,12,.5) 0%,rgba(11,11,12,0) 20%,rgba(11,11,12,0) 42%,rgba(11,11,12,.8) 66%,var(--negro) 79%)}
 }
 @media (max-width:899px){
-  .portada{align-items:flex-end;padding-bottom:64px}
-  .portada .fondo{background-size:auto 66%;background-position:72% 0;transform:none;top:var(--hh)}
-  body .portada::after{background:linear-gradient(180deg,var(--negro) 0%,rgba(11,11,12,0) 18%,rgba(11,11,12,0) 46%,rgba(11,11,12,.9) 61%,var(--negro) 67%)}
+  .portada{align-items:flex-end;padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+  .portada .fondo img{object-position:18% 30%;animation:acercar 9s ease-out both}
+  body .portada::after{background:linear-gradient(180deg,rgba(11,11,12,.5) 0%,rgba(11,11,12,0) 14%,rgba(11,11,12,0) 50%,rgba(11,11,12,.78) 66%,var(--negro) 84%)}
+  .portada h1{margin-bottom:22px}
+  .portada-logo{width:min(330px,88%)}
   .bajar{display:none}
 }
 .portada::after{content:"";position:absolute;inset:0;z-index:-1;
@@ -120,6 +125,7 @@ button,input,select{font:inherit}
 .portada-rutas{margin-top:22px;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .bajar{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:28px;height:44px;border:2px solid rgba(255,255,255,.6);border-radius:14px}
 .bajar::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--acento);animation:rueda 1.8s infinite}
+@keyframes acercar{from{transform:scale(1.08)}to{transform:scale(1)}}
 @keyframes rueda{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 @media (max-height:640px){.bajar{display:none}}
 
@@ -254,8 +260,51 @@ button,input,select{font:inherit}
 .flotante.oculto{opacity:0;transform:scale(.6);pointer-events:none;visibility:hidden;transition:opacity .25s, transform .25s, visibility 0s linear .25s}
 .menu-abierto .flotante{opacity:0;pointer-events:none}
 
+/* Cinta de valores */
+.cinta{background:var(--acento);color:var(--negro);overflow:hidden;white-space:nowrap;border-block:2px solid var(--negro)}
+.cinta-in{display:inline-flex;padding:13px 0;animation:cinta 28s linear infinite}
+.cinta span{font-weight:900;font-size:15px;letter-spacing:.14em;text-transform:uppercase;padding:0 18px;display:inline-flex;align-items:center;gap:36px}
+.cinta span::after{content:"";width:9px;height:9px;background:var(--negro);transform:rotate(45deg)}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+/* Flota */
+.flota{background:var(--negro);color:var(--blanco);padding:72px 0 64px;overflow:hidden}
+.flota .seccion-cab{margin-bottom:28px}
+.panorama{position:relative;height:clamp(240px,68vw,420px);margin-bottom:28px;overflow:hidden;background:#111}
+.panorama img{width:100%;height:100%;object-fit:cover;object-position:0% 60%;animation:panear 16s ease-in-out infinite alternate}
+.panorama::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,12,.25),transparent 25%,transparent 75%,rgba(11,11,12,.6))}
+@keyframes panear{to{object-position:100% 60%}}
+.galeria{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter) 6px;scroll-padding-inline:var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.galeria::-webkit-scrollbar{display:none}
+.foto-flota{position:relative;flex:0 0 78%;aspect-ratio:4/5;border-radius:var(--radio);overflow:hidden;scroll-snap-align:start;background:#1a1a1c;margin:0}
+.foto-flota img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.foto-flota figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 16px;background:linear-gradient(transparent,rgba(11,11,12,.85));
+  font-weight:900;font-size:15px;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.foto-flota figcaption small{white-space:nowrap;font-weight:700;font-size:12px;letter-spacing:.16em;color:var(--acento)}
+.galeria-pie{display:flex;align-items:center;gap:16px;margin-top:20px}
+.progreso{flex:1;height:3px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden}
+.progreso i{display:block;height:100%;width:25%;background:var(--acento);border-radius:2px;transition:transform .15s linear;transform-origin:left}
+.galeria-pie .btn{flex:none;min-height:50px;padding:0 18px;font-size:14px}
+@media (min-width:900px){
+  .flota{padding:96px 0}
+  .panorama{height:min(42vw,620px);margin-bottom:40px}
+  .panorama img{animation:none;object-position:center 25%}
+  .galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;overflow:visible;max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  .foto-flota{aspect-ratio:3/4}
+  .foto-flota:hover img{transform:scale(1.04)}
+  .galeria-pie{max-width:var(--max);margin:28px auto 0;padding:0 var(--gutter);justify-content:flex-end}
+  .progreso{display:none}
+}
+
+/* Aparición suave al bajar */
+.js [data-revelar]{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease}
+.js [data-revelar].visto{opacity:1;transform:none}
+@media (max-width:899px){.rutas,.porque,.unidades,.ubicacion{padding:72px 0}.cierre{padding:64px 0}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .cinta-in,.panorama img,.portada .fondo img{animation:none}
+  .js [data-revelar]{opacity:1;transform:none;transition:none}
   .diapo img,.diapo.activa img{transform:none;transition:none}
   .bajar::after{animation:none}
 }
@@ -282,7 +331,10 @@ button,input,select{font:inherit}
 
 <main>
   <section class="portada" id="inicio">
-    <div class="fondo" role="img" aria-label="Tracto rojo de T&amp;T Troncoso al atardecer"></div>
+    <picture class="fondo">
+      <source media="(max-width:899px)" srcset="fotos/portada-movil.jpg" width="1080" height="1442">
+      <img src="fotos/tracto-rojo.jpg" alt="Tracto rojo de T&amp;T Troncoso con furgón de lona" width="1600" height="893" fetchpriority="high">
+    </picture>
     <div class="portada-contenido">
       <h1>
         <span class="portada-logo" data-logo></span>
@@ -293,6 +345,26 @@ button,input,select{font:inherit}
       <div class="portada-rutas" data-portada-rutas></div>
     </div>
     <a class="bajar" href="#servicios" aria-label="Ver servicios"></a>
+  </section>
+
+  <div class="cinta" aria-hidden="true"><div class="cinta-in" data-cinta></div></div>
+
+  <section class="flota" id="flota">
+    <div class="envoltura">
+      <div class="seccion-cab" data-revelar>
+        <span class="eyebrow">Nuestra flota</span>
+        <h2 class="titulo">Estas son nuestras unidades</h2>
+        <p>Tractos propios para plataformas y furgón, listos para salir desde Arequipa.</p>
+      </div>
+    </div>
+    <div class="panorama" data-revelar>
+      <img src="fotos/flota.jpg" alt="Seis tractos de T&amp;T Troncoso estacionados frente a la cordillera" width="1860" height="846" loading="lazy">
+    </div>
+    <div class="galeria" data-galeria aria-label="Fotos de la flota"></div>
+    <div class="galeria-pie envoltura">
+      <div class="progreso" aria-hidden="true"><i data-progreso></i></div>
+      <a class="btn btn-acento" data-wa="flota" target="_blank" rel="noopener"></a>
+    </div>
   </section>
 
   <section class="carrusel" id="servicios" aria-roledescription="carrusel" aria-label="Servicios">
@@ -419,6 +491,14 @@ const NEGOCIO = {
       bajada: "Plataformas de 13 a 14,5 m, con media baranda o plataforma libre." }
   ],
 
+  // Fotos reales de la flota (del Facebook del negocio; placas difuminadas)
+  flota: [
+    { foto: "fotos/panza-negra.jpg", titulo: "Panza Negra", alt: "Tracto International negro y rojo «Panza Negra» con cromados" },
+    { foto: "fotos/portada-movil.jpg", titulo: "Tracto con furgón", alt: "Tracto rojo de T&T Troncoso con furgón de lona azul", pos: "20% center" },
+    { foto: "fotos/tracto-rojo.jpg", titulo: "Tracto rojo", alt: "Tracto rojo de T&T Troncoso", pos: "62% center" },
+    { foto: "fotos/tracto-azul.jpg", titulo: "Tracto azul", alt: "Tracto azul de T&T Troncoso con furgón", pos: "30% center" }
+  ],
+
   rutas: [
     { etiqueta: "Base", nombre: "Arequipa", txt: "Salidas y coordinación desde nuestra base en la Variante de Uchumayo.", msg: "con salida desde Arequipa" },
     { etiqueta: "Ruta frecuente", nombre: "Lima ⇄ Arequipa", txt: "Carga entre Lima y Arequipa, en plataforma o furgón.", msg: "entre Lima y Arequipa" },
@@ -479,11 +559,12 @@ const MENSAJES = {
   cabecera: "Hola, vi su página y quiero información sobre su servicio de transporte.",
   menu:     "Hola, vi su página y quiero cotizar un transporte de carga.",
   portada:  "Hola, vi su página y quiero cotizar un transporte de carga.",
+  flota:    "Hola, vi su página y vi su flota. Quiero cotizar un transporte de carga.",
   unidades: "Hola, vi su página. Tengo una unidad (plataforma o tracto) y quiero trabajar con ustedes.",
   ubicacion:"Hola, vi su página y quiero coordinar una visita a su local en la Variante de Uchumayo.",
   flotante: "Hola, vi su página y quiero cotizar un transporte."
 };
-const TEXTOS_BTN = { menu:"Cotizar por WhatsApp", portada:"Cotizar por WhatsApp", unidades:"Ofrecer mi unidad" };
+const TEXTOS_BTN = { menu:"Cotizar por WhatsApp", portada:"Cotizar por WhatsApp", flota:"Cotizar", unidades:"Ofrecer mi unidad" };
 
 /* ===================== Armado de la página ===================== */
 $$("[data-logo]").forEach(el=>el.innerHTML=logoSVG());
@@ -491,7 +572,7 @@ $("[data-frase]").textContent = N.frase;
 $("[data-portada-rubro]").textContent = "Transporte de carga pesada en "+N.ciudad;
 $("[data-portada-rutas]").textContent = N.rutasLinea;
 
-const SECCIONES = [["#servicios","Servicios"],["#rutas","Rutas"],["#nosotros","Por qué nosotros"],["#unidades","Trabaja con nosotros"],["#ubicacion","Ubicación"],["#cotizar","Cotizar"]];
+const SECCIONES = [["#flota","Flota"],["#servicios","Servicios"],["#rutas","Rutas"],["#nosotros","Por qué nosotros"],["#unidades","Trabaja con nosotros"],["#ubicacion","Ubicación"],["#cotizar","Cotizar"]];
 $$("[data-nav]").forEach(nav=>nav.innerHTML = SECCIONES.map(([h,t])=>'<a href="'+h+'">'+t+'</a>').join(""));
 $("[data-menu-dato]").innerHTML = "WhatsApp "+esc(N.telefonoVisible)+" · "+esc(N.rutasLinea);
 
@@ -516,6 +597,20 @@ $("[data-pestanas]").innerHTML = N.categorias.map((c,i)=>
   '<button class="pestana'+(i===0?' activa':'')+'" role="tab" aria-controls="diapo'+i+'" aria-selected="'+(i===0)+'" data-i="'+i+'">'+
     '<span class="pestana-foto"><img src="'+c.foto+'" alt="" loading="lazy"><span class="barra"></span></span>'+
     '<span class="pestana-txt">'+esc(c.tab)+'</span></button>').join("");
+
+/* Cinta y flota */
+const valores = N.compromiso.map(v=>v[0].toUpperCase()+v.slice(1)).concat(N.rutasLinea);
+$("[data-cinta]").innerHTML = valores.concat(valores).map(v=>"<span>"+esc(v)+"</span>").join("");
+$("[data-galeria]").innerHTML = N.flota.map((f,i)=>
+  '<figure class="foto-flota" data-revelar><img src="'+f.foto+'" alt="'+esc(f.alt)+'" loading="lazy" style="object-position:'+(f.pos||"center")+'">'+
+  '<figcaption>'+esc(f.titulo)+'<small>'+String(i+1).padStart(2,"0")+' / '+String(N.flota.length).padStart(2,"0")+'</small></figcaption></figure>').join("");
+const gal = $("[data-galeria]"), barra = $("[data-progreso]");
+function progresoGaleria(){
+  const max = gal.scrollWidth - gal.clientWidth, vis = gal.clientWidth / gal.scrollWidth;
+  barra.style.width = (vis*100)+"%";
+  barra.style.transform = "translateX("+(max>0 ? gal.scrollLeft/max*(1/vis-1)*100 : 0)+"%)";
+}
+gal.addEventListener("scroll", progresoGaleria, {passive:true}); addEventListener("resize", progresoGaleria); progresoGaleria();
 
 /* Rutas */
 $("[data-rutas-txt]").textContent = "Coordinamos tu carga en las rutas del sur y del resto del país.";
@@ -592,6 +687,13 @@ if (N.marcas.length) ld.brand = N.marcas.map(m=>({"@type":"Brand","name":m}));
 const s = document.createElement("script"); s.type="application/ld+json"; s.textContent=JSON.stringify(ld); document.head.appendChild(s);
 
 /* ===================== Comportamiento ===================== */
+/* Aparición suave de bloques al entrar en pantalla */
+$$(".seccion-cab,.tarjeta-ruta,.razon,.unidad,.ubi-grid,.cierre-grid").forEach(el=>el.setAttribute("data-revelar",""));
+if ("IntersectionObserver" in window){
+  document.documentElement.classList.add("js");
+  const obs = new IntersectionObserver(ents=>ents.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("visto"); obs.unobserve(en.target); } }), {rootMargin:"0px 0px -8% 0px"});
+  $$("[data-revelar]").forEach(el=>obs.observe(el));
+}
 /* Cabecera sólida al bajar */
 const cab = $("#cabecera");
 const alBajar = ()=>cab.classList.toggle("solida", scrollY > 40);
